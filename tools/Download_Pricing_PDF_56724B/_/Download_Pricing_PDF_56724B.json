@@ -1,0 +1,259 @@
+{
+  "spec": {
+    "kind": "flow",
+    "name": "Untitled_40_2370c5",
+    "initiators": [],
+    "description": "Provides the user with a downloadable PDF of pricing questions to ask during customer calls",
+    "display_name": "Download Pricing PDF",
+    "input_schema": {},
+    "output_schema": {},
+    "private_schema": {
+      "type": "object",
+      "properties": {
+        "file": {
+          "type": "string",
+          "format": "wxo-file",
+          "description": "the downloaded file"
+        }
+      }
+    }
+  },
+  "edges": [
+    {
+      "id": "a17d7e9c-7150-4d1a-a7fe-9bdb74bab836",
+      "end": "tool_6fe213de-6b54-45be-aefc-fb79e6b28bd2",
+      "start": "__start__"
+    },
+    {
+      "id": "db5223af-bac7-4cfa-a470-4563c0ec478e",
+      "end": "CodeBlock 1",
+      "start": "tool_6fe213de-6b54-45be-aefc-fb79e6b28bd2"
+    },
+    {
+      "id": "e2ac619c-556e-4a79-a931-2daa29d2a290",
+      "end": "__end__",
+      "start": "UserActivity 1"
+    },
+    {
+      "id": "15ad1052-ae87-4d28-838a-6927412e3e05",
+      "end": "UserActivity 1",
+      "start": "CodeBlock 1"
+    }
+  ],
+  "nodes": {
+    "__end__": {
+      "spec": {
+        "kind": "end",
+        "name": "__end__",
+        "position": {
+          "x": 0,
+          "y": 868
+        }
+      }
+    },
+    "__start__": {
+      "spec": {
+        "kind": "start",
+        "name": "__start__",
+        "position": {
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    "CodeBlock 1": {
+      "spec": {
+        "fn": "flow.private.file = flow[\"Download object\"].output.path\r\n",
+        "kind": "script",
+        "name": "CodeBlock 1",
+        "position": {
+          "x": 0,
+          "y": 316
+        },
+        "display_name": "Code block 1"
+      }
+    },
+    "UserActivity 1": {
+      "spec": {
+        "kind": "user_flow",
+        "name": "UserActivity 1",
+        "position": {
+          "x": -20,
+          "y": 508
+        },
+        "dimensions": {
+          "width": 286,
+          "height": 280
+        },
+        "initiators": [],
+        "display_name": "User activity 1"
+      },
+      "edges": [
+        {
+          "id": "dd582261-74d9-4238-b1a9-745a8a684e79",
+          "end": "user_df83bf8b-0380-4263-a0d4-5d403c367b2e",
+          "start": "UserActivity 1__start__"
+        },
+        {
+          "id": "ffca49f3-de9c-4f01-a4e5-fb2cdaec76f3",
+          "end": "UserActivity 1__end__",
+          "start": "user_df83bf8b-0380-4263-a0d4-5d403c367b2e"
+        }
+      ],
+      "nodes": {
+        "UserActivity 1__end__": {
+          "spec": {
+            "kind": "end",
+            "name": "UserActivity 1__end__",
+            "position": {
+              "x": 20,
+              "y": 240
+            }
+          }
+        },
+        "UserActivity 1__start__": {
+          "spec": {
+            "kind": "start",
+            "name": "UserActivity 1__start__",
+            "position": {
+              "x": 20,
+              "y": 0
+            }
+          }
+        },
+        "user_df83bf8b-0380-4263-a0d4-5d403c367b2e": {
+          "spec": {
+            "kind": "user",
+            "name": "user_df83bf8b-0380-4263-a0d4-5d403c367b2e",
+            "fields": [
+              {
+                "kind": "file",
+                "name": "download_1b05f794-8cca-436b-a93c-b1ff12a66dc1",
+                "direction": "output",
+                "input_map": {
+                  "spec": {
+                    "maps": [
+                      {
+                        "metadata": {
+                          "assignmentType": "variable"
+                        },
+                        "has-no-value": false,
+                        "target_variable": "self.input.value",
+                        "value_expression": "flow.private.file"
+                      }
+                    ],
+                    "name": ""
+                  }
+                },
+                "input_schema": {
+                  "type": "object",
+                  "required": [
+                    "value"
+                  ],
+                  "properties": {
+                    "value": {
+                      "type": "string",
+                      "format": "wxo-file"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            ],
+            "owners": [],
+            "position": {
+              "x": 20,
+              "y": 110
+            },
+            "display_name": "File download 1"
+          }
+        }
+      },
+      "schemas": {}
+    },
+    "tool_6fe213de-6b54-45be-aefc-fb79e6b28bd2": {
+      "spec": {
+        "kind": "tool",
+        "name": "tool_6fe213de-6b54-45be-aefc-fb79e6b28bd2",
+        "tool": "download_object_2a3c9:ea1cb12b-0125-41d1-bd0f-4b109a020c1e",
+        "position": {
+          "x": 0,
+          "y": 170
+        },
+        "description": "Download an object from IBM Cloud Object Storage",
+        "display_name": "Download object",
+        "input_schema": {
+          "type": "object",
+          "required": [
+            "object_key",
+            "bucket_name"
+          ],
+          "properties": {
+            "object_key": {
+              "type": "string",
+              "title": "Object Key",
+              "description": "The key of the object to download."
+            },
+            "bucket_name": {
+              "type": "string",
+              "title": "Bucket Name",
+              "description": "The name of the bucket in IBM Cloud Storage."
+            }
+          }
+        },
+        "output_schema": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "binary"
+            },
+            {
+              "type": "object"
+            }
+          ],
+          "description": "The content of the object as bytes."
+        },
+        "error_handler_config": {
+          "max_retries": 0,
+          "error_message": "Something went wrong while running 'Download object'",
+          "retry_interval": 1000
+        }
+      },
+      "input_map": {
+        "spec": {
+          "maps": [
+            {
+              "metadata": {
+                "assignmentType": "literal"
+              },
+              "has-no-value": false,
+              "target_variable": "self.input.bucket_name",
+              "value_expression": "\"bucket-0dkymbw6qugw6cx\""
+            },
+            {
+              "metadata": {
+                "assignmentType": "literal"
+              },
+              "has-no-value": false,
+              "target_variable": "self.input.object_key",
+              "value_expression": "\"pricing-question-guidance.pdf\""
+            }
+          ],
+          "name": "",
+          "fallback_strategy": "ask_the_user"
+        }
+      }
+    }
+  },
+  "schemas": {},
+  "metadata": {
+    "source_kind": "ui"
+  },
+  "output_map": {
+    "spec": {
+      "maps": [],
+      "name": "",
+      "fallback_strategy": "ask_the_user"
+    }
+  }
+}

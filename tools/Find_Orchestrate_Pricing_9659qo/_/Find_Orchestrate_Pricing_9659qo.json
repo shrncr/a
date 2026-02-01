@@ -1,0 +1,1259 @@
+{
+  "spec": {
+    "kind": "flow",
+    "name": "Find_Orchestrate_Pricing_9659qo",
+    "initiators": [],
+    "description": "Calculates the final pricing cost of a product or service using the input parameters. The agent must not call this tool until it has collected all required input fields from the user or other tools.The agent must ask for any missing inputs instead of assuming or inferring values.",
+    "display_name": "Calculate_Orchestrate_Cost",
+    "input_schema": {
+      "type": "object",
+      "required": [],
+      "properties": {
+        "Num_Power_Users": {
+          "type": "integer",
+          "default": "0",
+          "description": "How many Power Users each month? High volume users like call center agents, expert users, HR Professionals (these are counted as 100 MAU per Power User giving them 5000 messages/mo.)*"
+        },
+        "Messages_Per_MAU": {
+          "type": "integer",
+          "default": "0",
+          "description": "Average number of messages MAUs/monthly active users will send per month"
+        },
+        "Num_Unique_Users": {
+          "type": "integer",
+          "default": "0",
+          "description": "Number of unique users (MAU) to use the solution per month"
+        },
+        "Is_Voice_Activated": {
+          "type": "boolean",
+          "description": "whether or not the agent will have voice capabilities "
+        },
+        "Percent_Voice_Calls": {
+          "type": "integer",
+          "default": "0",
+          "description": "Out of all messages in the month, what percent of messages will be with voice?"
+        },
+        "Num_IDP_Pages_Processed": {
+          "type": "integer",
+          "default": "0",
+          "description": "How many Intelligent Document Process (IDP) pages processed each month for tasks like document classification, document extraction, entity extraction? "
+        },
+        "Average_Minutes_Per_Call": {
+          "type": "integer",
+          "default": "0",
+          "description": "On average, how long will each call take?"
+        },
+        "Is_Data_Isolation_Needed": {
+          "type": "boolean",
+          "description": "Indicates whether or not the customer requires their data to be isolated"
+        },
+        "Num_Call_Minutes_Per_Month": {
+          "type": "integer",
+          "default": "0",
+          "description": "In the entire month, how many total minutes worth of calls with the agent take"
+        },
+        "Hours_Per_Month_Taking_Calls": {
+          "type": "integer",
+          "default": "0",
+          "description": "How many total hours per month will the agent take making calls"
+        }
+      }
+    },
+    "output_schema": {
+      "type": "object",
+      "required": [],
+      "properties": {
+        "TShirt": {
+          "type": "string",
+          "description": "The name of the T-Shirt Size selected for the use case"
+        },
+        "sizingData": {
+          "type": "object",
+          "properties": {
+            "AWS": {
+              "type": "object",
+              "properties": {
+                "pn-aws": {
+                  "type": "string"
+                },
+                "qnty-aws": {
+                  "type": "integer"
+                }
+              },
+              "description": ""
+            },
+            "IBM": {
+              "type": "object",
+              "properties": {
+                "pn-ibm": {
+                  "type": "string"
+                },
+                "qnty-ibm": {
+                  "type": "integer"
+                }
+              },
+              "description": ""
+            }
+          },
+          "description": ""
+        },
+        "tshirtname": {
+          "type": "string",
+          "default": "",
+          "description": "the name of the tee shirt size that was selected"
+        },
+        "Monthly_price": {
+          "type": "number",
+          "description": "Ballpark Monthly Price for Solution"
+        }
+      }
+    },
+    "private_schema": {
+      "type": "object",
+      "properties": {
+        "voice": {
+          "type": "boolean",
+          "description": "whether or not the final solution requiires voice calls"
+        },
+        "data_isolation": {
+          "type": "boolean",
+          "description": "whethere the user needs data isolation"
+        },
+        "DeploymentOptions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": "",
+          "description": "The ways that you can license watsonx Orchestrate"
+        }
+      }
+    }
+  },
+  "edges": [
+    {
+      "id": "69cf5c70-eadc-4c5a-98d7-2ebb780377ad",
+      "end": "UserActivity 1",
+      "start": "__start__"
+    },
+    {
+      "id": "4515a53e-1b7d-4a71-aa99-c534c7893ea6",
+      "end": "Branch 1",
+      "start": "UserActivity 1"
+    },
+    {
+      "id": "031d38f4-1808-461f-9d95-1043b813954a",
+      "end": "UserActivity 3",
+      "start": "CodeBlock 1"
+    },
+    {
+      "id": "328202fd-3e2b-4fdc-a518-7cecb86cec2d",
+      "end": "CodeBlock 1",
+      "start": "Branch 1",
+      "display_name": "No Voice"
+    },
+    {
+      "id": "899d3dc9-140e-4551-ae16-6a8e5553fe17",
+      "end": "UserActivity 2",
+      "start": "Branch 1",
+      "display_name": "Uses Voice"
+    },
+    {
+      "id": "adb7c044-d054-4adc-8940-68ac0f00b14d",
+      "end": "CodeBlock 1",
+      "start": "UserActivity 2"
+    },
+    {
+      "id": "ee8287c6-bd8b-44c3-bad7-add79825e0ff",
+      "end": "CodeBlock 2",
+      "start": "UserActivity 3"
+    },
+    {
+      "id": "54e05b5f-806a-4bfe-a079-2c69dc4a3985",
+      "end": "__end__",
+      "start": "CodeBlock 2"
+    }
+  ],
+  "nodes": {
+    "__end__": {
+      "spec": {
+        "kind": "end",
+        "name": "__end__",
+        "position": {
+          "x": -45,
+          "y": 2018.407542673467
+        }
+      }
+    },
+    "Branch 1": {
+      "spec": {
+        "kind": "branch",
+        "name": "Branch 1",
+        "position": {
+          "x": -29.6590858092039,
+          "y": 614.5209787594463
+        },
+        "evaluator": {
+          "conditions": [
+            {
+              "default": false,
+              "edge_id": "328202fd-3e2b-4fdc-a518-7cecb86cec2d",
+              "metadata": {
+                "id": "6be460cb-7ff2-4973-a1be-fdb081639092",
+                "conditions": [
+                  {
+                    "value": "False",
+                    "isValid": true,
+                    "dataType": "boolean",
+                    "operator": "is",
+                    "variableName": "flow[\"User activity 1\"][\"Usage Information Form\"].output[\"Will any interactions be through voice calls?\"]"
+                  }
+                ]
+              },
+              "expression": "flow[\"User activity 1\"][\"Usage Information Form\"].output[\"Will any interactions be through voice calls?\"] is False"
+            },
+            {
+              "default": true,
+              "edge_id": "899d3dc9-140e-4551-ae16-6a8e5553fe17",
+              "metadata": {
+                "id": "4d058a9e-041f-4bdf-afcb-169cd3874338"
+              }
+            }
+          ]
+        },
+        "display_name": "Voice?",
+        "match_policy": "FIRST_MATCH"
+      }
+    },
+    "__start__": {
+      "spec": {
+        "kind": "start",
+        "name": "__start__",
+        "position": {
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    "CodeBlock 1": {
+      "spec": {
+        "fn": "flow.private.DeploymentOptions = [\"IBM\", \"AWS\", \"PREM\"]\r\nPLAN_PRICES = {\r\n        \"Essentials\": {\"price_usd\": 530, \"included_maus\": 4000},\r\n        \"Standard\":   {\"price_usd\": 6360, \"included_maus\": 40000},\r\n        \"Premium\":    {\"price_usd\": 18000, \"included_maus\": 50000},\r\n    }\r\n\r\nADDER_PRICES = {\r\n    \"extra_1000_mau_block_usd\": 150,   # per 1000 overage MAUs\r\n    \"voice_adder_block_usd\": 100,      # per 1000 voice MAUs\r\n}\r\n\r\nmau = flow[\"User activity 1\"][\"Usage Information Form\"].output[\"How many Monthly Active Users in the month?  MAUs with 50 or fewer messages each month; typIcal self serve use case like askHR, end user from customers or citizens. \"]\r\nmessages_per_mau = flow[\"User activity 1\"][\"Usage Information Form\"].output[\"How many messages  per MAU per month? 1 workflow kicked off=1 message\"]\r\nidp_docs = flow[\"User activity 1\"][\"Usage Information Form\"].output[\"How many Intelligent Document Process (IDP) pages processed each month? (15 IDP pages processed count as 1 MAU)\"]\r\npower_users = flow[\"User activity 1\"][\"Usage Information Form\"].output[\"How many Power Users each month? High volume users like call center agents, expert users, HR Professionals (these are counted as 100 MAU per Power User giving them 5000 messages/mo.)\"]\r\ndata_isolation = flow[\"User activity 1\"][\"Usage Information Form\"].output[\"Is Data Isolation needed?  Select Yes if PCI/PHI to be handled. Also, many enterprise clients will want Data Isolation, Many will also require it for PI/SPI \"]\r\n\r\nmaus_by_msg = round((messages_per_mau / 50)+ .5)\r\nif maus_by_msg <= 1:\r\n    maus_by_msg = mau \r\nelse:\r\n    maus_by_msg= mau * maus_by_msg\r\nmaus_by_power = power_users * 100\r\nmaus_by_doc = idp_docs / 15\r\nSaaSMaus = maus_by_msg + maus_by_power + maus_by_doc\r\nif flow[\"User activity 1\"][\"Usage Information Form\"].output[\"Will any interactions be through voice calls?\"] == True:\r\n    saas_voice = maus_by_msg * (flow[\"User activity 2\"][\"Call Data Form\"].output[\"What percent are voice calls?\"] / 100)\r\nelse:\r\n    saas_voice = 0\r\nplan=\"\"\r\ntshirt = \"\"\r\nif data_isolation == True or SaaSMaus>=50000:\r\n    plan = PLAN_PRICES[\"Premium\"]\r\n    tshirt=\"Premium\"\r\nelse:\r\n    if SaaSMaus < 40000 :\r\n        plan = PLAN_PRICES[\"Essentials\"]\r\n        tshirt=\"Essentials\"\r\n    else: \r\n        plan = PLAN_PRICES[\"Standard\"]\r\n        tshirt=\"Standard\"\r\n\r\nmau_adder = round (((SaaSMaus - plan[\"included_maus\"]) / 1000) + .5)\r\n\r\nif mau_adder <0:\r\n    mau_adder=0\r\n\r\nvoice_adder = round((saas_voice / 1000 ) +.5)\r\n\r\nmonthly_cost = plan[\"price_usd\"] + (voice_adder * 100) + (mau_adder * 150)\r\nannual_price = monthly_cost*12\r\n\r\nself.output.monthly_cost = monthly_cost\r\nself.output.tshirtsize = plan \r\nself.output.tshirtname = tshirt\r\n",
+        "kind": "script",
+        "name": "CodeBlock 1",
+        "position": {
+          "x": -208.11111803151903,
+          "y": 1039.545062687353
+        },
+        "display_name": "Code block 1",
+        "output_schema": {
+          "type": "object",
+          "properties": {
+            "tshirtname": {
+              "type": "string",
+              "description": "the name of the plan"
+            },
+            "tshirtsize": {
+              "type": "string",
+              "description": "the name of the t-shirt size that the calculator chose"
+            },
+            "monthly_cost": {
+              "type": "number",
+              "description": "the cost, per month, of your orchestrate plan"
+            }
+          }
+        }
+      }
+    },
+    "CodeBlock 2": {
+      "spec": {
+        "fn": "plans = flow[\"User activity 3\"][\"Form 1\"].output[\"Do you plan to get Orchestrate on AWS, IBM Cloud, or On-Prem?\"]\r\nmonthlyCost = flow[\"Code block 1\"].output.monthly_cost\r\nsize = flow[\"Code block 1\"].output.tshirtname\r\n\r\nsizingData={\r\n    \"AWS\":{},\r\n    \"IBM\":{}\r\n}\r\n\r\nif \"AWS\" in plans:\r\n    if size == \"Essentials\":\r\n        sizingData[\"AWS\"] = {\"qnty-aws\": 1, \"pn-aws\":\"D11HUZX\", \"desc\": \"Part number for the Essentials plan of watsonx Orchestrate on AWS\"}\r\n    elif size==\"Standard\":\r\n        sizingData[\"AWS\"] = {\"qnty-aws\": 1, \"pn-aws\": \"D11HXZX\", \"desc\": \"Part number for the Standard plan of watsonx Orchestrate on AWS\"}\r\n    else:\r\n        sizingData[\"AWS\"] = {\"qnty-aws\": 1, \"pn-aws\": \"D11EQZX\", \"desc\": \"Part number for the Premium plan of watsonx Orchestrate on AWS\"}\r\n\r\nif \"IBM\" in plans:\r\n    sizingData[\"IBM\"] = {\"qnty-ibm\": monthlyCost, \"pn-ibm\":\"D11BIZX\",  \"desc\": \"USD-based Orchestrate cloud credit part number; quantity equals dollar value and auto-adds SLA and overage components.\"}\r\n\r\n\r\nself.output.sizingData = sizingData\r\n",
+        "kind": "script",
+        "name": "CodeBlock 2",
+        "position": {
+          "x": -48.64557175506789,
+          "y": 1669
+        },
+        "display_name": "Part Numbers",
+        "output_schema": {
+          "type": "object",
+          "properties": {
+            "sizingData": {
+              "type": "object",
+              "properties": {
+                "AWS": {
+                  "type": "object",
+                  "properties": {
+                    "pn-aws": {
+                      "type": "string"
+                    },
+                    "qnty-aws": {
+                      "type": "integer"
+                    }
+                  },
+                  "description": ""
+                },
+                "IBM": {
+                  "type": "object",
+                  "properties": {
+                    "pn-ibm": {
+                      "type": "string"
+                    },
+                    "qnty-ibm": {
+                      "type": "integer"
+                    }
+                  },
+                  "description": ""
+                }
+              },
+              "description": ""
+            }
+          }
+        }
+      }
+    },
+    "UserActivity 1": {
+      "spec": {
+        "kind": "user_flow",
+        "name": "UserActivity 1",
+        "position": {
+          "x": -29,
+          "y": 199
+        },
+        "dimensions": {
+          "width": 286,
+          "height": 312
+        },
+        "initiators": [],
+        "display_name": "User activity 1"
+      },
+      "edges": [
+        {
+          "id": "caeb5728-330b-4593-8083-989ef4b6aeb7",
+          "end": "user_9d6f1d81-4590-43d8-85a6-cb29101d2e3c",
+          "start": "UserActivity 1__start__"
+        },
+        {
+          "id": "fe12799f-d947-4b4b-97e3-0d121555e1f6",
+          "end": "UserActivity 1__end__",
+          "start": "user_9d6f1d81-4590-43d8-85a6-cb29101d2e3c"
+        }
+      ],
+      "nodes": {
+        "UserActivity 1__end__": {
+          "spec": {
+            "kind": "end",
+            "name": "UserActivity 1__end__",
+            "position": {
+              "x": 20,
+              "y": 264
+            }
+          }
+        },
+        "UserActivity 1__start__": {
+          "spec": {
+            "kind": "start",
+            "name": "UserActivity 1__start__",
+            "position": {
+              "x": 20,
+              "y": 0
+            }
+          }
+        },
+        "user_9d6f1d81-4590-43d8-85a6-cb29101d2e3c": {
+          "spec": {
+            "form": {
+              "name": "form_6c94d268-a343-466c-8f76-b69321974931",
+              "fields": [
+                {
+                  "kind": "boolean",
+                  "name": "field_1d21659d-0c7e-41e7-bbae-e9dc032d4ed1",
+                  "uiSchema": {
+                    "ui:title": "Is Data Isolation needed?  Select Yes if PCI/PHI to be handled. Also, many enterprise clients will want Data Isolation, Many will also require it for PI/SPI ",
+                    "ui:widget": "CheckboxWidget"
+                  },
+                  "direction": "input",
+                  "input_map": {
+                    "spec": {
+                      "maps": [
+                        {
+                          "metadata": {
+                            "assignmentType": "variable"
+                          },
+                          "has-no-value": false,
+                          "target_variable": "self.input.default",
+                          "value_expression": "flow.input.Is_Data_Isolation_Needed"
+                        }
+                      ],
+                      "name": ""
+                    }
+                  },
+                  "display_name": "Is Data Isolation needed?  Select Yes if PCI/PHI to be handled. Also, many enterprise clients will want Data Isolation, Many will also require it for PI/SPI ",
+                  "input_schema": {
+                    "type": "object",
+                    "required": [],
+                    "properties": {
+                      "default": {
+                        "type": "boolean"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "output_schema": {
+                    "type": "object",
+                    "required": [
+                      "value"
+                    ],
+                    "properties": {
+                      "value": {
+                        "type": "boolean"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "uiSchemaParkingLot": {}
+                },
+                {
+                  "kind": "number",
+                  "name": "field_26f05721-3c93-4aa1-afb4-172cbfcab335",
+                  "uiSchema": {
+                    "ui:title": "How many Monthly Active Users in the month?  MAUs with 50 or fewer messages each month; typIcal self serve use case like askHR, end user from customers or citizens. ",
+                    "ui:widget": "NumberWidget"
+                  },
+                  "direction": "input",
+                  "input_map": {
+                    "spec": {
+                      "maps": [
+                        {
+                          "metadata": {
+                            "assignmentType": "variable"
+                          },
+                          "has-no-value": false,
+                          "target_variable": "self.input.default",
+                          "value_expression": "flow.input.Num_Unique_Users"
+                        }
+                      ],
+                      "name": ""
+                    }
+                  },
+                  "display_name": "How many Monthly Active Users in the month?  MAUs with 50 or fewer messages each month; typIcal self serve use case like askHR, end user from customers or citizens. ",
+                  "input_schema": {
+                    "type": "object",
+                    "required": [],
+                    "properties": {
+                      "default": {
+                        "type": "integer"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "output_schema": {
+                    "type": "object",
+                    "required": [
+                      "value"
+                    ],
+                    "properties": {
+                      "value": {
+                        "type": "integer"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "uiSchemaParkingLot": {}
+                },
+                {
+                  "kind": "number",
+                  "name": "field_b0f73f99-bfeb-44ff-ac6f-edfb7df2a123",
+                  "uiSchema": {
+                    "ui:title": "How many messages  per MAU per month? 1 workflow kicked off=1 message",
+                    "ui:widget": "NumberWidget"
+                  },
+                  "direction": "input",
+                  "input_map": {
+                    "spec": {
+                      "maps": [
+                        {
+                          "metadata": {
+                            "assignmentType": "variable"
+                          },
+                          "has-no-value": false,
+                          "target_variable": "self.input.default",
+                          "value_expression": "flow.input.Messages_Per_MAU"
+                        }
+                      ],
+                      "name": ""
+                    }
+                  },
+                  "display_name": "How many messages  per MAU per month? 1 workflow kicked off=1 message",
+                  "input_schema": {
+                    "type": "object",
+                    "required": [],
+                    "properties": {
+                      "default": {
+                        "type": "integer"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "output_schema": {
+                    "type": "object",
+                    "required": [
+                      "value"
+                    ],
+                    "properties": {
+                      "value": {
+                        "type": "integer"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "uiSchemaParkingLot": {}
+                },
+                {
+                  "kind": "number",
+                  "name": "field_6d5702bb-6216-4bc4-a2f0-91a786fc8b38",
+                  "uiSchema": {
+                    "ui:title": "How many Power Users each month? High volume users like call center agents, expert users, HR Professionals (these are counted as 100 MAU per Power User giving them 5000 messages/mo.)",
+                    "ui:widget": "NumberWidget"
+                  },
+                  "direction": "input",
+                  "input_map": {
+                    "spec": {
+                      "maps": [
+                        {
+                          "metadata": {
+                            "assignmentType": "variable"
+                          },
+                          "has-no-value": false,
+                          "target_variable": "self.input.default",
+                          "value_expression": "flow.input.Num_Power_Users"
+                        }
+                      ],
+                      "name": ""
+                    }
+                  },
+                  "display_name": "How many Power Users each month? High volume users like call center agents, expert users, HR Professionals (these are counted as 100 MAU per Power User giving them 5000 messages/mo.)",
+                  "input_schema": {
+                    "type": "object",
+                    "required": [],
+                    "properties": {
+                      "default": {
+                        "type": "integer"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "output_schema": {
+                    "type": "object",
+                    "required": [
+                      "value"
+                    ],
+                    "properties": {
+                      "value": {
+                        "type": "integer"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "uiSchemaParkingLot": {}
+                },
+                {
+                  "kind": "number",
+                  "name": "field_7fe22e04-4ee2-4f1d-b4ef-06ded72bd4c2",
+                  "uiSchema": {
+                    "ui:title": "How many Intelligent Document Process (IDP) pages processed each month? (15 IDP pages processed count as 1 MAU)",
+                    "ui:widget": "NumberWidget"
+                  },
+                  "direction": "input",
+                  "input_map": {
+                    "spec": {
+                      "maps": [
+                        {
+                          "metadata": {
+                            "assignmentType": "variable"
+                          },
+                          "has-no-value": false,
+                          "target_variable": "self.input.default",
+                          "value_expression": "flow.input.Num_IDP_Pages_Processed"
+                        }
+                      ],
+                      "name": ""
+                    }
+                  },
+                  "display_name": "How many Intelligent Document Process (IDP) pages processed each month? (15 IDP pages processed count as 1 MAU)",
+                  "input_schema": {
+                    "type": "object",
+                    "required": [],
+                    "properties": {
+                      "default": {
+                        "type": "integer"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "output_schema": {
+                    "type": "object",
+                    "required": [
+                      "value"
+                    ],
+                    "properties": {
+                      "value": {
+                        "type": "integer"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "uiSchemaParkingLot": {}
+                },
+                {
+                  "kind": "boolean",
+                  "name": "field_7ac313ab-3284-4d30-bf09-46c5155c0b56",
+                  "uiSchema": {
+                    "ui:title": "Will any interactions be through voice calls?",
+                    "ui:widget": "CheckboxWidget"
+                  },
+                  "direction": "input",
+                  "input_map": {
+                    "spec": {
+                      "maps": [
+                        {
+                          "metadata": {
+                            "assignmentType": "variable"
+                          },
+                          "has-no-value": false,
+                          "target_variable": "self.input.default",
+                          "value_expression": "flow.input.Is_Voice_Activated"
+                        }
+                      ],
+                      "name": ""
+                    }
+                  },
+                  "display_name": "Will any interactions be through voice calls?",
+                  "input_schema": {
+                    "type": "object",
+                    "required": [],
+                    "properties": {
+                      "default": {
+                        "type": "boolean"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "output_schema": {
+                    "type": "object",
+                    "required": [
+                      "value"
+                    ],
+                    "properties": {
+                      "value": {
+                        "type": "boolean"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "uiSchemaParkingLot": {}
+                }
+              ],
+              "buttons": [
+                {
+                  "kind": "submit",
+                  "name": "submit",
+                  "visible": true,
+                  "display_name": "Submit"
+                }
+              ],
+              "jsonSchema": {
+                "type": "object",
+                "required": [
+                  "field_26f05721-3c93-4aa1-afb4-172cbfcab335",
+                  "field_b0f73f99-bfeb-44ff-ac6f-edfb7df2a123",
+                  "field_6d5702bb-6216-4bc4-a2f0-91a786fc8b38",
+                  "field_7fe22e04-4ee2-4f1d-b4ef-06ded72bd4c2"
+                ],
+                "properties": {
+                  "field_1d21659d-0c7e-41e7-bbae-e9dc032d4ed1": {
+                    "type": "boolean",
+                    "oneOf": [
+                      {
+                        "const": true,
+                        "title": "True"
+                      },
+                      {
+                        "const": false,
+                        "title": "False"
+                      }
+                    ],
+                    "title": "Is Data Isolation needed?  Select Yes if PCI/PHI to be handled. Also, many enterprise clients will want Data Isolation, Many will also require it for PI/SPI "
+                  },
+                  "field_26f05721-3c93-4aa1-afb4-172cbfcab335": {
+                    "type": "integer",
+                    "title": "How many Monthly Active Users in the month?  MAUs with 50 or fewer messages each month; typIcal self serve use case like askHR, end user from customers or citizens.  (Required)"
+                  },
+                  "field_6d5702bb-6216-4bc4-a2f0-91a786fc8b38": {
+                    "type": "integer",
+                    "title": "How many Power Users each month? High volume users like call center agents, expert users, HR Professionals (these are counted as 100 MAU per Power User giving them 5000 messages/mo.) (Required)"
+                  },
+                  "field_7ac313ab-3284-4d30-bf09-46c5155c0b56": {
+                    "type": "boolean",
+                    "oneOf": [
+                      {
+                        "const": true,
+                        "title": "True"
+                      },
+                      {
+                        "const": false,
+                        "title": "False"
+                      }
+                    ],
+                    "title": "Will any interactions be through voice calls?"
+                  },
+                  "field_7fe22e04-4ee2-4f1d-b4ef-06ded72bd4c2": {
+                    "type": "integer",
+                    "title": "How many Intelligent Document Process (IDP) pages processed each month? (15 IDP pages processed count as 1 MAU) (Required)"
+                  },
+                  "field_b0f73f99-bfeb-44ff-ac6f-edfb7df2a123": {
+                    "type": "integer",
+                    "title": "How many messages  per MAU per month? 1 workflow kicked off=1 message (Required)"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "display_name": "Form 1"
+            },
+            "kind": "user",
+            "name": "user_9d6f1d81-4590-43d8-85a6-cb29101d2e3c",
+            "fields": [],
+            "owners": [],
+            "position": {
+              "x": 20,
+              "y": 110
+            },
+            "display_name": "Usage Information Form"
+          }
+        }
+      },
+      "schemas": {}
+    },
+    "UserActivity 2": {
+      "spec": {
+        "kind": "user_flow",
+        "name": "UserActivity 2",
+        "position": {
+          "x": 268.8461308312791,
+          "y": 800
+        },
+        "dimensions": {
+          "width": 306,
+          "height": 312
+        },
+        "initiators": [],
+        "display_name": "User activity 2"
+      },
+      "edges": [
+        {
+          "id": "bafebc25-08a7-44ec-baad-9a1d9db39b3a",
+          "end": "user_8e82c643-fbd6-4fbf-9da1-5a6ea5d3ee5a",
+          "start": "UserActivity 2__start__"
+        },
+        {
+          "id": "509f0548-1981-4368-aad9-fc94a0e7bd84",
+          "end": "UserActivity 2__end__",
+          "start": "user_8e82c643-fbd6-4fbf-9da1-5a6ea5d3ee5a"
+        }
+      ],
+      "nodes": {
+        "UserActivity 2__end__": {
+          "spec": {
+            "kind": "end",
+            "name": "UserActivity 2__end__",
+            "position": {
+              "x": 30,
+              "y": 264
+            }
+          }
+        },
+        "UserActivity 2__start__": {
+          "spec": {
+            "kind": "start",
+            "name": "UserActivity 2__start__",
+            "position": {
+              "x": 30,
+              "y": 0
+            }
+          }
+        },
+        "user_8e82c643-fbd6-4fbf-9da1-5a6ea5d3ee5a": {
+          "spec": {
+            "form": {
+              "name": "form_b9cb16f1-d670-4b95-8caa-2b7f9c21acbb",
+              "fields": [
+                {
+                  "kind": "number",
+                  "name": "field_56f68260-7560-46d6-b03d-10f1ad7ebd5e",
+                  "uiSchema": {
+                    "ui:help": "If 30% are voice calls, input 30",
+                    "ui:title": "What percent are voice calls?",
+                    "ui:widget": "NumberWidget"
+                  },
+                  "direction": "input",
+                  "input_map": {
+                    "spec": {
+                      "maps": [
+                        {
+                          "metadata": {
+                            "assignmentType": "variable"
+                          },
+                          "has-no-value": false,
+                          "target_variable": "self.input.default",
+                          "value_expression": "flow.input.Percent_Voice_Calls"
+                        }
+                      ],
+                      "name": ""
+                    }
+                  },
+                  "display_name": "What percent are voice calls?",
+                  "input_schema": {
+                    "type": "object",
+                    "required": [],
+                    "properties": {
+                      "default": {
+                        "type": "integer"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "output_schema": {
+                    "type": "object",
+                    "required": [
+                      "value"
+                    ],
+                    "properties": {
+                      "value": {
+                        "type": "integer"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "uiSchemaParkingLot": {}
+                },
+                {
+                  "kind": "number",
+                  "name": "field_8307966b-f394-447b-be51-cfc3768beafb",
+                  "uiSchema": {
+                    "ui:title": "# Call Minutes per Month",
+                    "ui:widget": "NumberWidget"
+                  },
+                  "direction": "input",
+                  "input_map": {
+                    "spec": {
+                      "maps": [
+                        {
+                          "metadata": {
+                            "assignmentType": "variable"
+                          },
+                          "has-no-value": false,
+                          "target_variable": "self.input.default",
+                          "value_expression": "flow.input.Num_Call_Minutes_Per_Month"
+                        }
+                      ],
+                      "name": ""
+                    }
+                  },
+                  "display_name": "# Call Minutes per Month",
+                  "input_schema": {
+                    "type": "object",
+                    "required": [],
+                    "properties": {
+                      "default": {
+                        "type": "integer"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "output_schema": {
+                    "type": "object",
+                    "required": [
+                      "value"
+                    ],
+                    "properties": {
+                      "value": {
+                        "type": "integer"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "uiSchemaParkingLot": {}
+                },
+                {
+                  "kind": "number",
+                  "name": "field_a55e99ad-d27b-42ad-b6b2-9e3327f33809",
+                  "uiSchema": {
+                    "ui:title": "Average Minutes per Call",
+                    "ui:widget": "NumberWidget"
+                  },
+                  "direction": "input",
+                  "input_map": {
+                    "spec": {
+                      "maps": [
+                        {
+                          "metadata": {
+                            "assignmentType": "variable"
+                          },
+                          "has-no-value": false,
+                          "target_variable": "self.input.default",
+                          "value_expression": "flow.input.Average_Minutes_Per_Call"
+                        }
+                      ],
+                      "name": ""
+                    }
+                  },
+                  "display_name": "Average Minutes per Call",
+                  "input_schema": {
+                    "type": "object",
+                    "required": [],
+                    "properties": {
+                      "default": {
+                        "type": "integer"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "output_schema": {
+                    "type": "object",
+                    "required": [
+                      "value"
+                    ],
+                    "properties": {
+                      "value": {
+                        "type": "integer"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "uiSchemaParkingLot": {}
+                },
+                {
+                  "kind": "number",
+                  "name": "field_6bdf16c2-8245-4ea2-8f0e-bb6df7bce52d",
+                  "uiSchema": {
+                    "ui:title": "Hours per Month Taking Calls",
+                    "ui:widget": "NumberWidget"
+                  },
+                  "direction": "input",
+                  "input_map": {
+                    "spec": {
+                      "maps": [
+                        {
+                          "metadata": {
+                            "assignmentType": "variable"
+                          },
+                          "has-no-value": false,
+                          "target_variable": "self.input.default",
+                          "value_expression": "flow.input.Hours_Per_Month_Taking_Calls"
+                        }
+                      ],
+                      "name": ""
+                    }
+                  },
+                  "display_name": "Hours per Month Taking Calls",
+                  "input_schema": {
+                    "type": "object",
+                    "required": [],
+                    "properties": {
+                      "default": {
+                        "type": "integer"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "output_schema": {
+                    "type": "object",
+                    "required": [
+                      "value"
+                    ],
+                    "properties": {
+                      "value": {
+                        "type": "integer"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "uiSchemaParkingLot": {}
+                }
+              ],
+              "buttons": [
+                {
+                  "kind": "submit",
+                  "name": "submit",
+                  "visible": true,
+                  "display_name": "Submit"
+                },
+                {
+                  "kind": "cancel",
+                  "name": "cancel_button_form_b9cb16f1-d670-4b95-8caa-2b7f9c21acbb",
+                  "visible": false,
+                  "display_name": "Cancel"
+                }
+              ],
+              "jsonSchema": {
+                "type": "object",
+                "required": [],
+                "properties": {
+                  "field_56f68260-7560-46d6-b03d-10f1ad7ebd5e": {
+                    "type": "integer",
+                    "title": "What percent are voice calls?"
+                  },
+                  "field_6bdf16c2-8245-4ea2-8f0e-bb6df7bce52d": {
+                    "type": "integer",
+                    "title": "Hours per Month Taking Calls"
+                  },
+                  "field_8307966b-f394-447b-be51-cfc3768beafb": {
+                    "type": "integer",
+                    "title": "# Call Minutes per Month"
+                  },
+                  "field_a55e99ad-d27b-42ad-b6b2-9e3327f33809": {
+                    "type": "integer",
+                    "title": "Average Minutes per Call"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "display_name": "Form 2"
+            },
+            "kind": "user",
+            "name": "user_8e82c643-fbd6-4fbf-9da1-5a6ea5d3ee5a",
+            "fields": [],
+            "owners": [],
+            "position": {
+              "x": 20,
+              "y": 110
+            },
+            "display_name": "Call Data Form"
+          }
+        }
+      },
+      "schemas": {}
+    },
+    "UserActivity 3": {
+      "spec": {
+        "kind": "user_flow",
+        "name": "UserActivity 3",
+        "position": {
+          "x": -61.64557175506789,
+          "y": 1171.407542673467
+        },
+        "dimensions": {
+          "width": 286,
+          "height": 472
+        },
+        "initiators": [],
+        "display_name": "User activity 3"
+      },
+      "edges": [
+        {
+          "id": "01bab303-67f4-45ac-b0c4-60066d29d08e",
+          "end": "user_bd28e8bc-df14-48f9-8f4d-ae28bb3ede6f",
+          "start": "UserActivity 3__start__"
+        },
+        {
+          "id": "c721e3ac-f6b8-421b-a394-28a6f44150b1",
+          "end": "UserActivity 3__end__",
+          "start": "user_bd28e8bc-df14-48f9-8f4d-ae28bb3ede6f"
+        }
+      ],
+      "nodes": {
+        "UserActivity 3__end__": {
+          "spec": {
+            "kind": "end",
+            "name": "UserActivity 3__end__",
+            "position": {
+              "x": 20,
+              "y": 424
+            }
+          }
+        },
+        "UserActivity 3__start__": {
+          "spec": {
+            "kind": "start",
+            "name": "UserActivity 3__start__",
+            "position": {
+              "x": 20,
+              "y": 0
+            }
+          }
+        },
+        "user_bd28e8bc-df14-48f9-8f4d-ae28bb3ede6f": {
+          "spec": {
+            "form": {
+              "name": "form_cd94a64a-b6d9-4739-8643-6f277395180a",
+              "fields": [
+                {
+                  "kind": "array",
+                  "name": "field_5259a0fa-cd26-4161-9f44-b991b6ce67a2",
+                  "uiSchema": {
+                    "ui:title": "Do you plan to get Orchestrate on AWS, IBM Cloud, or On-Prem?",
+                    "ui:widget": "MultiselectDropdown"
+                  },
+                  "direction": "input",
+                  "input_map": {
+                    "spec": {
+                      "maps": [
+                        {
+                          "metadata": {
+                            "assignmentType": "variable"
+                          },
+                          "has-no-value": false,
+                          "target_variable": "self.input.choices",
+                          "value_expression": "flow.private.DeploymentOptions"
+                        },
+                        {
+                          "metadata": {
+                            "assignmentType": "variable"
+                          },
+                          "has-no-value": true,
+                          "target_variable": "self.input.display_text",
+                          "value_expression": ""
+                        },
+                        {
+                          "metadata": {
+                            "assignmentType": "variable"
+                          },
+                          "has-no-value": false,
+                          "target_variable": "self.input.display_items",
+                          "value_expression": "[]"
+                        }
+                      ],
+                      "name": ""
+                    }
+                  },
+                  "display_name": "Do you plan to get Orchestrate on AWS, IBM Cloud, or On-Prem?",
+                  "input_schema": {
+                    "type": "object",
+                    "required": [
+                      "choices"
+                    ],
+                    "properties": {
+                      "choices": {
+                        "type": "array",
+                        "items": {}
+                      },
+                      "default": {},
+                      "display_text": {
+                        "type": "string"
+                      },
+                      "display_items": {
+                        "type": "array",
+                        "items": {}
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "output_schema": {
+                    "type": "object",
+                    "required": [
+                      "value"
+                    ],
+                    "properties": {
+                      "value": {
+                        "type": "array"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "uiSchemaParkingLot": {}
+                }
+              ],
+              "buttons": [
+                {
+                  "kind": "submit",
+                  "name": "submit",
+                  "edge_id": "c721e3ac-f6b8-421b-a394-28a6f44150b1",
+                  "visible": true,
+                  "display_name": "Submit"
+                },
+                {
+                  "kind": "cancel",
+                  "name": "cancel",
+                  "visible": true,
+                  "display_name": "Cancel"
+                }
+              ],
+              "jsonSchema": {
+                "type": "object",
+                "required": [
+                  "field_5259a0fa-cd26-4161-9f44-b991b6ce67a2"
+                ],
+                "properties": {
+                  "field_5259a0fa-cd26-4161-9f44-b991b6ce67a2": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "title": "Do you plan to get Orchestrate on AWS, IBM Cloud, or On-Prem? (Required)"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "display_name": "Form 1"
+            },
+            "kind": "user",
+            "name": "user_bd28e8bc-df14-48f9-8f4d-ae28bb3ede6f",
+            "fields": [],
+            "owners": [],
+            "position": {
+              "x": 20,
+              "y": 254
+            },
+            "display_name": "Form 1"
+          }
+        }
+      },
+      "schemas": {}
+    }
+  },
+  "schemas": {},
+  "metadata": {
+    "llm_model": "__internal_wxai__/meta-llama/llama-3-3-70b-instruct",
+    "source_kind": "ui"
+  },
+  "output_map": {
+    "spec": {
+      "maps": [
+        {
+          "metadata": {
+            "assignmentType": "variable"
+          },
+          "has-no-value": false,
+          "target_variable": "self.output.Monthly_price",
+          "value_expression": "flow[\"Code block 1\"].output.monthly_cost"
+        },
+        {
+          "metadata": {
+            "assignmentType": "variable"
+          },
+          "has-no-value": false,
+          "target_variable": "self.output.TShirt",
+          "value_expression": "flow[\"Code block 1\"].output.tshirtsize"
+        },
+        {
+          "metadata": {
+            "assignmentType": "blank"
+          },
+          "has-no-value": true,
+          "target_variable": "self.output.SKUs_For_Deployment_Options",
+          "value_expression": ""
+        },
+        {
+          "metadata": {
+            "assignmentType": "variable"
+          },
+          "has-no-value": false,
+          "default_value": "",
+          "target_variable": "self.output.sizingData",
+          "value_expression": "flow[\"Part Numbers\"].output.sizingData"
+        }
+      ],
+      "name": "",
+      "fallback_strategy": "ask_the_user"
+    }
+  }
+}

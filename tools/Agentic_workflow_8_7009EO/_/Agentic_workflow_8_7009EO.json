@@ -1,0 +1,149 @@
+{
+  "spec": {
+    "kind": "flow",
+    "name": "Agentic_workflow_8_7009EO",
+    "initiators": [],
+    "description": "Displays the most recent T-Shirt size overview for watsonx Orchestrate pricing + licensing",
+    "display_name": "Show user watsonx Orchestrate T-Shirt Sizes",
+    "input_schema": {},
+    "output_schema": {
+      "type": "object",
+      "required": [],
+      "properties": {
+        "Display-Markdown": {
+          "type": "string",
+          "description": "The markdown text which will display the t-shirt sizing for watsonx orchestrate in chat"
+        }
+      }
+    }
+  },
+  "edges": [
+    {
+      "id": "af92d45b-cd03-49a8-a5d6-a9129042b01a",
+      "end": "tool_195f9e84-e1db-4726-b9e1-3ebd28788215",
+      "start": "__start__"
+    },
+    {
+      "id": "9e534847-a287-4f3e-88bc-a4cd0360e4fb",
+      "end": "__end__",
+      "start": "tool_195f9e84-e1db-4726-b9e1-3ebd28788215"
+    }
+  ],
+  "nodes": {
+    "__end__": {
+      "spec": {
+        "kind": "end",
+        "name": "__end__",
+        "position": {
+          "x": 0,
+          "y": 300
+        }
+      }
+    },
+    "__start__": {
+      "spec": {
+        "kind": "start",
+        "name": "__start__",
+        "position": {
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    "tool_195f9e84-e1db-4726-b9e1-3ebd28788215": {
+      "spec": {
+        "kind": "tool",
+        "name": "tool_195f9e84-e1db-4726-b9e1-3ebd28788215",
+        "tool": "download_object_2a3c9:ea1cb12b-0125-41d1-bd0f-4b109a020c1e",
+        "position": {
+          "x": 12,
+          "y": 159
+        },
+        "description": "Download an object from IBM Cloud Object Storage",
+        "display_name": "Download object",
+        "input_schema": {
+          "type": "object",
+          "required": [
+            "object_key",
+            "bucket_name"
+          ],
+          "properties": {
+            "object_key": {
+              "type": "string",
+              "title": "Object Key",
+              "description": "The key of the object to download."
+            },
+            "bucket_name": {
+              "type": "string",
+              "title": "Bucket Name",
+              "description": "The name of the bucket in IBM Cloud Storage."
+            }
+          }
+        },
+        "output_schema": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "binary"
+            },
+            {
+              "type": "object"
+            }
+          ],
+          "description": "The content of the object as bytes."
+        },
+        "error_handler_config": {
+          "max_retries": 0,
+          "error_message": "Something went wrong while running 'Download object'",
+          "retry_interval": 1000
+        }
+      },
+      "input_map": {
+        "spec": {
+          "maps": [
+            {
+              "metadata": {
+                "assignmentType": "literal"
+              },
+              "has-no-value": false,
+              "target_variable": "self.input.object_key",
+              "value_expression": "\"Screenshot_26-1-2026_14634_ibm.seismic.com.jpeg\""
+            },
+            {
+              "metadata": {
+                "assignmentType": "literal"
+              },
+              "has-no-value": false,
+              "target_variable": "self.input.bucket_name",
+              "value_expression": "\"bucket-0dkymbw6qugw6cx\""
+            }
+          ],
+          "name": "",
+          "fallback_strategy": "ask_the_user"
+        }
+      }
+    }
+  },
+  "schemas": {},
+  "metadata": {
+    "llm_model": "groq/openai/gpt-oss-120b",
+    "source_kind": "ui",
+    "is_system_generated_description": false
+  },
+  "output_map": {
+    "spec": {
+      "maps": [
+        {
+          "metadata": {
+            "assignmentType": "pyExpression"
+          },
+          "has-no-value": false,
+          "target_variable": "self.output[\"Display-Markdown\"]",
+          "value_expression": " \"![tee shirt sizes](\" + str(flow[\"Download object\"].output.path) + \")\""
+        }
+      ],
+      "name": "",
+      "fallback_strategy": "ask_the_user"
+    }
+  }
+}
